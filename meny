@@ -1,0 +1,352 @@
+
+<!doctype html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NumberONE</title>
+	<link rel="icon" type="image/png" sizes="128x" href="logoliten.png"  >
+    <style>
+        /* Återställ marginaler */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: #2E0B0B;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            height: 100px;
+            background: #2E0B0B;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 999999 !important;
+            border-bottom: 4px solid #B06115;
+        }
+
+        header .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        header nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        header nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            padding: 0.5rem 0;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.3s;
+        }
+
+        header nav ul li a:hover {
+            border-bottom-color: #B06115;
+        }
+
+        /* Grundstil för hamburgarknappen */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #fff;
+            position: absolute;
+            right: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1000000 !important;
+        }
+
+        /* ===== MAIN ===== */
+        main {
+            flex: 1;
+            padding: 2rem 0;
+            background: #2E0B0B;
+            margin: 0;
+            box-shadow: none !important;
+        }
+
+        main h1 {
+            padding: 0 2.3rem;
+            color: #FFFFFF;
+            margin-bottom: 1rem;
+            font-size: 1.6rem;
+            font-weight: bold;
+        }
+		main ul {
+            color: #FFFFFF !important;
+        }
+		 main h2 {
+            padding: 0 2.3rem;
+            color: #FFFFFF;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+		}
+        /* ===== CONTENT CARD ===== */
+        .content-card {
+            background: transparent;
+            padding: 1.5rem 2rem;
+            border-radius: 0;
+            border-left: none;
+            color: #FFFFFF;
+        }
+
+        .content-card p,
+        .content-card ul {
+            color: #FFFFFF !important;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            min-height: 50px;
+            background: #1F0707;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+            border-top: 4px solid #B06115;
+        }
+
+        footer a {
+            color: #FFFFFF;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: #B06115;
+        }
+
+        .social-icon {
+            width: 20px;
+            height: 20px;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        /* ===== RESPONSIVT ===== */
+        @media (max-width: 768px) {
+            header {
+                height: 100px !important;
+                flex-direction: row !important;
+                padding: 0 2rem !important;
+            }
+
+            /* Visa hamburgarknappen */
+            .menu-toggle {
+                display: block !important;
+            }
+
+            /* Mobilmenyn */
+            header nav ul {
+                display: none !important;
+                flex-direction: column !important;
+                gap: 0 !important;
+                background: #2E0B0B !important;
+                position: absolute !important;
+                top: 100px !important;
+                left: 0 !important;
+                right: 0 !important;
+                padding: 1rem 2rem !important;
+                z-index: 999999 !important;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            }
+
+            /* Visa menyn när knappen klickas */
+            header nav ul.show {
+                display: flex !important;
+            }
+
+            header nav ul li a {
+                display: block !important;
+                padding: 1rem 0 !important;
+                border-bottom: 1px solid rgba(255,255,255,0.1) !important;
+                width: 100% !important;
+            }
+
+            main {
+                padding: 1.5rem 0;
+                margin: 0;
+            }
+
+            footer {
+                height: auto;
+                padding: 0.75rem;
+                text-align: center;
+                gap: 0.75rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <div class="logo"><img src="logobra.png" alt="HTML5 Icon" width="309.857142857" height="103.571428571"></div>
+
+        <!-- Hamburgarknappen -->
+        <button class="menu-toggle" aria-expanded="false" aria-controls="main-menu">☰</button>
+
+        <nav>
+            <ul id="main-menu">
+                <li><a href="Indexrestarang.html">Hem</a></li>
+                <li><a href="meny.html">Meny</a></li>
+                
+                <li><a href="beställnu.html">Beställ NU!</a></li>
+                <li><a href="omoss.html">Om oss</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ===== MAIN ===== -->
+    <main style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;">
+    <div>
+        <h1>Rullar</h1> 
+        <ul style="margin-left: 1.5rem; line-height: 2;">
+            <li><strong>Kycklingrulle </strong>- 80kr</li>
+            <p> Innehåller kyckling, salad, tomat, gurka,  </p>
+            <p> vitlök sås i liba bröd </p>
+            <li><strong>Kebabrulle</strong>- 90 kr </li>
+            <p> Innehåller kebab, salad, tomat, gurka,  </p>
+            <p> vitlök sås i liba bröd </p>
+            <li><strong>Falafelrulle</strong>– 70 kr </li>
+            <p> Innehåller falafel , salad, tomat, gurka,  </p>
+            <p> vitlök sås i liba bröd </p>
+        </ul>
+    </div>
+    <div>
+        <h2>Tallrikar</h2>
+        <ul style="margin-left: 1.5rem; line-height: 2;">
+            <li><strong>Kycklingtallrik </strong>- 110kr</li> 
+            <p> Innehåller kyckling, salad, tomat, gurka,  </p>
+            <p> vitlök sås och pommes </p>
+            <li><strong>Kebabtallrik</strong>- 120 kr </li>
+            <p> Innehåller kebab, salad, tomat, gurka,  </p>
+            <p> vitlök sås och pommes </p>
+            <li><strong>Mix Tallrik</strong>– 130 kr </li>
+            <p> Innehåller kyckling, kebab, salad, tomat, gurka,  </p>
+            <p> vitlök sås och pommes </p>
+        </ul>
+    </div>
+	
+	<div>
+        <h1>Sidor</h1> 
+        <ul style="margin-left: 1.5rem; line-height: 2;">
+            <li><strong>Kibbeh 4st</strong>- 20kr</li>
+			<li><strong>Kibbeh 6st</strong>- 30kr</li>
+			<li><strong>Kibbeh 8st</strong>- 40kr</li>
+			<li><strong>Kibbeh 10st</strong>- 60kr</li>
+			<li><strong>Tabouleh 150g</strong>- 60 kr </li>
+            <li><strong>Baba ghanoush 100g</strong>– 40 kr </li>
+            <li><strong>Muhammara 100g</strong>– 40 kr </li>
+            
+        </ul>
+    </div>
+    <div>
+        <h2>Drycker</h2>
+        <ul style="margin-left: 1.5rem; line-height: 2;">
+            <li><strong>Cola Zero 33 cl</strong>- 30kr</li> 
+            <li><strong>Vimto 33 cl</strong>– 30 kr </li>
+            <li><strong>Ayran 40 cl</strong>- 35 kr </li>
+            <li><strong>Fanta 33 cl</strong>– 30 kr </li>
+            <li><strong>Fanta exotic 33 cl</strong>– 30 kr </li>
+            
+        </ul>
+    </div>
+</main>
+
+
+    <!-- ===== FOOTER MED INSTAGRAM OCH FACEBOOK ===== -->
+    <footer>
+        <span>&copy; 2026 Våran Social media:</span>
+
+        <!-- Instagram -->
+        <a href="DIN-INSTAGRAM-LANK"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Besök oss på Instagram">
+
+            <svg class="social-icon"
+                 xmlns="http://www.w3.org/2000/svg"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+
+            Instagram
+        </a>
+
+        <!-- Facebook -->
+        <a href="DIN-FACEBOOK-LANK"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Besök oss på Facebook">
+
+            <svg class="social-icon"
+                 xmlns="http://www.w3.org/2000/svg"
+                 viewBox="0 0 24 24"
+                 fill="currentColor"
+                 aria-hidden="true">
+                <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.167 10.125 24v-8.437H7.078v-3.49h3.047V9.413c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.49 0-1.956.93-1.956 1.885v2.266h3.328l-.532 3.49h-2.796V24C19.612 23.167 24 18.1 24 12.073z"/>
+            </svg>
+
+            Facebook
+        </a>
+    </footer>
+
+    
+    <script>
+        const toggleBtn = document.querySelector('.menu-toggle');
+        const menu = document.getElementById('main-menu');
+
+        toggleBtn.addEventListener('click', () => {
+            menu.classList.toggle('show');
+
+            if (menu.classList.contains('show')) {
+                toggleBtn.innerHTML = '✕';
+                toggleBtn.setAttribute('aria-expanded', 'true');
+            } else {
+                toggleBtn.innerHTML = '☰';
+                toggleBtn.setAttribute('aria-expanded', 'false');
+            }
+        });
+    </script>
+
+</body>
+</html>
